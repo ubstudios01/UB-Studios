@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="UB Studios offers AI ads, professional Excel solutions, video editing and blog writing.">
+  <title>UB Studios | Creative Digital Services</title>
+  <style>
+    :root {
+      --bg:#090909; --panel:#141414; --panel2:#1b1b1b;
+      --gold:#d7ad58; --gold-light:#f0d18a; --text:#f5f2eb;
+      --muted:#aaa49a; --line:rgba(215,173,88,.25);
+    }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    html { scroll-behavior:smooth; }
+    body { background:var(--bg); color:var(--text); font-family:Arial,Helvetica,sans-serif; line-height:1.6; }
+    a { color:inherit; text-decoration:none; }
+    button,input,textarea,select { font:inherit; }
+    .container { width:min(1120px,90%); margin:auto; }
+    .topline { height:3px; background:linear-gradient(90deg,transparent,var(--gold),transparent); }
+    header { position:sticky; top:0; z-index:20; background:rgba(9,9,9,.94); backdrop-filter:blur(12px); border-bottom:1px solid var(--line); }
+    .nav { min-height:74px; display:flex; align-items:center; justify-content:space-between; gap:20px; }
+    .logo { font-size:1.25rem; font-weight:900; letter-spacing:.13em; }
+    .logo span,.gold { color:var(--gold-light); }
+    nav { display:flex; align-items:center; gap:23px; color:#d4d0c8; font-size:.92rem; }
+    nav a:hover { color:var(--gold-light); }
+    .menu-btn { display:none; background:none; color:var(--gold); border:1px solid var(--line); padding:7px 11px; border-radius:8px; }
+    .btn { display:inline-flex; justify-content:center; align-items:center; padding:12px 19px; border-radius:7px; border:1px solid var(--gold); background:var(--gold); color:#111; font-weight:800; cursor:pointer; transition:.2s; }
+    .btn:hover { background:var(--gold-light); transform:translateY(-2px); }
+    .btn-outline { background:transparent; color:var(--gold-light); }
+    .hero { min-height:610px; display:grid; align-items:center; position:relative; overflow:hidden; background:radial-gradient(ellipse at 80% 45%,rgba(181,133,48,.16),transparent 38%),linear-gradient(135deg,#0a0a0a,#111 65%,#090909); }
+    .hero:after { content:"UB"; position:absolute; right:4%; top:5%; font-size:clamp(13rem,34vw,29rem); line-height:1; font-weight:900; color:rgba(215,173,88,.035); pointer-events:none; }
+    .hero-content { position:relative; z-index:1; max-width:760px; padding:90px 0; }
+    .eyebrow { color:var(--gold); text-transform:uppercase; letter-spacing:.2em; font-size:.76rem; font-weight:800; }
+    h1 { font-size:clamp(2.8rem,7vw,5.6rem); line-height:1.04; letter-spacing:-.05em; margin:20px 0; }
+    .hero p { color:var(--muted); font-size:1.1rem; max-width:590px; margin-bottom:28px; }
+    .actions { display:flex; flex-wrap:wrap; gap:13px; }
+    .trustline { margin-top:48px; display:flex; flex-wrap:wrap; gap:24px; color:#bdb7ad; font-size:.88rem; }
+    .trustline span:before { content:"✦"; color:var(--gold); margin-right:9px; }
+    section { padding:88px 0; }
+    .services,.process { background:#0e0e0e; }
+    .section-head { max-width:680px; margin-bottom:38px; }
+    .section-head h2,.about-copy h2,.contact-info h2 { font-size:clamp(2rem,4vw,3.2rem); line-height:1.12; margin:12px 0; }
+    .section-head p,.about-copy p,.contact-info p { color:var(--muted); }
+    .skills-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(225px,1fr)); gap:16px; }
+    .skill-card { background:linear-gradient(150deg,#191919,#101010); border:1px solid var(--line); border-radius:13px; padding:24px; min-height:220px; transition:.25s; }
+    .skill-card:hover,.price-card:hover { transform:translateY(-5px); border-color:var(--gold); }
+    .skill-number { color:var(--gold); font-size:.78rem; letter-spacing:.15em; font-weight:800; }
+    .skill-icon { font-size:1.8rem; margin:18px 0 10px; }
+    .skill-card h3 { margin-bottom:8px; font-size:1.15rem; }
+    .skill-card p { color:var(--muted); font-size:.92rem; }
+    .pricing { background:#090909; }
+    .price-intro { display:flex; justify-content:space-between; align-items:end; gap:20px; flex-wrap:wrap; margin-bottom:28px; }
+    .price-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(225px,1fr)); gap:16px; }
+    .price-card { border:1px solid var(--line); background:linear-gradient(150deg,#191919,#101010); border-radius:13px; padding:24px; transition:.25s; }
+    .price-card .price-icon { font-size:1.6rem; margin:13px 0 8px; }
+    .price-card h3 { font-size:1.1rem; }
+    .price { color:var(--gold-light); font-size:1.55rem; font-weight:800; margin:12px 0 3px; }
+    .usd { color:#d6d0c5; font-size:.9rem; }
+    .price-note { color:var(--muted); font-size:.8rem; margin-top:12px; }
+    .offer { margin-top:22px; border:1px solid var(--gold); border-radius:13px; padding:22px 25px; background:radial-gradient(circle at 90% 50%,rgba(215,173,88,.15),transparent 40%),#14120e; display:flex; justify-content:space-between; align-items:center; gap:20px; flex-wrap:wrap; }
+    .offer strong { color:var(--gold-light); font-size:1.8rem; }
+    .offer p { color:var(--muted); }
+    .pricing-footnote { color:var(--muted); font-size:.85rem; margin-top:18px; }
+    .about-grid,.contact-grid { display:grid; grid-template-columns:1fr 1fr; gap:55px; align-items:center; }
+    .about-panel { min-height:300px; border:1px solid var(--line); border-radius:16px; padding:35px; background:radial-gradient(circle at 80% 20%,rgba(215,173,88,.16),transparent 40%),var(--panel); display:flex; flex-direction:column; justify-content:center; }
+    .monogram { color:var(--gold); font-size:5rem; line-height:1; font-weight:900; letter-spacing:-.08em; }
+    .about-panel p { color:var(--muted); margin-top:15px; }
+    .about-copy p { margin-bottom:15px; }
+    .steps { display:grid; grid-template-columns:repeat(3,1fr); gap:17px; }
+    .step { border-top:2px solid var(--gold); padding:20px 17px; background:var(--panel); border-radius:0 0 10px 10px; }
+    .step strong { color:var(--gold); display:block; margin-bottom:7px; }
+    .step p { color:var(--muted); font-size:.92rem; }
+    .contact { background:linear-gradient(180deg,#0e0e0e,#090909); }
+    .contact-grid { align-items:start; }
+    .contact-info h2 { margin:12px 0 17px; }
+    .contact-info p { margin-bottom:22px; }
+    .contact-links { display:grid; gap:12px; }
+    .contact-links a { border:1px solid var(--line); padding:13px 15px; border-radius:8px; color:var(--gold-light); }
+    form { background:var(--panel); border:1px solid var(--line); padding:26px; border-radius:14px; }
+    label { display:block; font-size:.88rem; color:#d9d3c8; margin:0 0 7px; }
+    input,textarea,select { width:100%; background:#090909; border:1px solid #39342a; border-radius:7px; padding:12px 13px; color:white; margin-bottom:15px; outline:none; }
+    input:focus,textarea:focus,select:focus { border-color:var(--gold); }
+    textarea { min-height:120px; resize:vertical; }
+    form .btn { width:100%; }
+    .form-note { color:var(--muted); font-size:.78rem; margin-top:11px; }
+    footer { border-top:1px solid var(--line); padding:24px 0; color:var(--muted); font-size:.85rem; }
+    .footer-row { display:flex; justify-content:space-between; gap:15px; flex-wrap:wrap; }
+    @media(max-width:800px) { .about-grid,.contact-grid { grid-template-columns:1fr; gap:30px; } .steps { grid-template-columns:1fr; } }
+    @media(max-width:620px) {
+      .menu-btn { display:block; }
+      nav { display:none; position:absolute; top:74px; left:0; right:0; padding:20px 5%; background:#101010; border-bottom:1px solid var(--line); flex-direction:column; align-items:flex-start; }
+      nav.open { display:flex; } .nav>.btn { display:none; } .hero { min-height:560px; }
+      section { padding:68px 0; } .trustline { flex-direction:column; gap:10px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topline"></div>
+  <header>
+    <div class="container nav">
+      <a class="logo" href="#home">UB <span>STUDIOS</span></a>
+      <button class="menu-btn" id="menuBtn" aria-label="Toggle navigation">☰</button>
+      <nav id="navLinks">
+        <a href="#home">Home</a><a href="#services">Services</a><a href="#pricing">Pricing</a><a href="#about">About</a><a href="#process">How it works</a><a href="#contact">Contact</a>
+      </nav>
+      <a class="btn" href="#contact">Start a project ↗</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container"><div class="hero-content">
+        <div class="eyebrow">Creative digital services</div>
+        <h1>MAKE YOUR NEXT<br><span class="gold">IDEA STAND OUT.</span></h1>
+        <p>Smart, creative and professional digital services to help your business communicate better, work smarter and grow online.</p>
+        <div class="actions"><a class="btn" href="#contact">Let's work together ↗</a><a class="btn btn-outline" href="#services">Explore services</a></div>
+        <div class="trustline"><span>Creative thinking</span><span>Reliable delivery</span><span>Built around your goals</span></div>
+      </div></div>
+    </section>
+
+    <section class="services" id="services">
+      <div class="container">
+        <div class="section-head"><div class="eyebrow">What we do</div><h2>Our skills. <span class="gold">Your possibilities.</span></h2><p>Our service list can grow as UB Studios grows. Add new skills in one simple place in the JavaScript code.</p></div>
+        <div class="skills-grid" id="skillsGrid"></div>
+      </div>
+    </section>
+
+    <section class="pricing" id="pricing">
+      <div class="container">
+        <div class="price-intro">
+          <div class="section-head" style="margin-bottom:0"><div class="eyebrow">Transparent starting prices</div><h2>Simple pricing. <span class="gold">Clear value.</span></h2><p>India prices are shown below. USA customers can request a custom USD quote.</p></div>
+        </div>
+        <div class="price-grid" id="priceGrid"></div>
+        <div class="offer">
+          <div><div class="eyebrow">New customer offer · India</div><strong>First project only ₹99</strong><p>Introductory offer for your first project with UB Studios. Confirm eligible service and scope before ordering.</p></div>
+          <a class="btn" href="#contact">Claim offer ↗</a>
+        </div>
+        <p class="pricing-footnote">Prices are in INR (₹). Final quotes may vary depending on project requirements, length, complexity and delivery time. USD pricing is available on request; no fixed USD rates have been set yet.</p>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="container about-grid">
+        <div class="about-panel"><div class="monogram">UB.</div><div class="eyebrow">Ideas into execution</div><p>A growing creative digital studio for businesses, creators and ambitious ideas.</p></div>
+        <div class="about-copy"><div class="eyebrow">About UB Studios</div><h2>Always learning.<br><span class="gold">Always expanding.</span></h2>
+          <p>UB Studios brings together creative content and practical digital skills. We help clients with digital advertising, spreadsheets, video and writing.</p>
+          <p>As new skills are added, this website can showcase them too. Our aim is to deliver useful work with care, clear communication and attention to detail.</p>
+          <a class="btn btn-outline" href="#contact">Tell us about your project ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="process" id="process">
+      <div class="container">
+        <div class="section-head"><div class="eyebrow">Simple process</div><h2>From first message to <span class="gold">finished work.</span></h2><p>A clear process keeps your project moving and expectations aligned.</p></div>
+        <div class="steps">
+          <div class="step"><strong>01 — Tell us</strong><p>Share your idea, requirements, deadline and goals.</p></div>
+          <div class="step"><strong>02 — Plan it</strong><p>We discuss the scope, deliverables, timeline and price before starting.</p></div>
+          <div class="step"><strong>03 — Create</strong><p>We work on your project and share the agreed deliverables for review.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="container contact-grid">
+        <div class="contact-info">
+          <div class="eyebrow">Let's talk</div><h2>Have a project in <span class="gold">mind?</span></h2>
+          <p>Tell us what you need. Contact UB Studios or prepare a project enquiry using the form.</p>
+          <div class="contact-links"><a id="whatsappLink" href="#">☏ &nbsp; WhatsApp us</a><a id="emailLink" href="#">✉ &nbsp; <span id="emailText">Set your business email</span></a></div>
+        </div>
+        <form id="contactForm">
+          <label for="name">Your name</label><input id="name" name="name" placeholder="Enter your name" required>
+          <label for="email">Your email</label><input id="email" name="email" type="email" placeholder="you@example.com" required>
+          <label for="country">Where are you based?</label>
+          <select id="country" name="country" required><option value="">Choose country</option><option value="India">India</option><option value="USA">USA</option><option value="Other">Other</option></select>
+          <label for="service">What service do you need?</label><select id="service" name="service" required><option value="">Choose a service</option></select>
+          <label for="message">Project details</label><textarea id="message" name="message" placeholder="Tell us about your project, goals and deadline..." required></textarea>
+          <button class="btn" type="submit">Prepare enquiry ↗</button>
+          <p class="form-note">This opens your email app with the enquiry prepared. It does not send automatically.</p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer><div class="container footer-row"><div><strong class="gold">UB STUDIOS</strong> · Creative digital services</div><div>© <span id="year"></span> UB Studios. All rights reserved.</div></div></footer>
+
+  <script>
+    /*
+      EASY FUTURE UPDATES:
+      1. Add a new skill by copying an object in the skills array.
+      2. Add its price object in the prices array if you want it listed.
+      3. The service cards and enquiry dropdown are generated automatically.
+    */
+    const skills = [
+      { icon: "✦", name: "AI-Powered Ads", description: "Attention-grabbing ad concepts and creative content for your brand." },
+      { icon: "▦", name: "Professional Excel", description: "Organized spreadsheets, useful formulas, reports and dashboards." },
+      { icon: "▶", name: "Video Editing", description: "Polished videos for social media, promotions and business communication." },
+      { icon: "✎", name: "Blog Writing", description: "Clear, engaging blog content that reflects your brand voice." }
+    ];
+
+    // India prices supplied by the business owner. USD quotes are custom for now.
+    const prices = [
+      { name: "Video Editing", icon: "▶", inr: "₹350 – ₹700", note: "Final price depends on video length and editing requirements." },
+      { name: "Professional Excel", icon: "▦", inr: "₹350 – ₹1,200", note: "Final price depends on formulas, reports and dashboard complexity." },
+      { name: "Blog Writing", icon: "✎", inr: "₹250 – ₹600", note: "Final price depends on word count, research and topic." },
+      { name: "AI-Powered Ads", icon: "✦", inr: "Starting at ₹499", note: "Final price depends on ad format and creative requirements." }
+    ];
+
+    // Replace these sample details with your real business contact information.
+    const BUSINESS_EMAIL = "hello@yourdomain.com";
+    const WHATSAPP_NUMBER = "000000000000"; // Country code + number, digits only, no + or spaces.
+
+    const skillsGrid = document.getElementById("skillsGrid");
+    const priceGrid = document.getElementById("priceGrid");
+    const serviceSelect = document.getElementById("service");
+
+    skills.forEach((skill, index) => {
+      const card = document.createElement("article");
+      card.className = "skill-card";
+      const number = document.createElement("div");
+      number.className = "skill-number";
+      number.textContent = String(index + 1).padStart(2, "0") + " / SERVICE";
+      const icon = document.createElement("div");
+      icon.className = "skill-icon";
+      icon.textContent = skill.icon;
+      const title = document.createElement("h3");
+      title.textContent = skill.name;
+      const description = document.createElement("p");
+      description.textContent = skill.description;
+      card.append(number, icon, title, description);
+      skillsGrid.appendChild(card);
+
+      const option = document.createElement("option");
+      option.value = skill.name;
+      option.textContent = skill.name;
+      serviceSelect.appendChild(option);
+    });
+
+    prices.forEach(item => {
+      const card = document.createElement("article");
+      card.className = "price-card";
+      const icon = document.createElement("div");
+      icon.className = "price-icon";
+      icon.textContent = item.icon;
+      const title = document.createElement("h3");
+      title.textContent = item.name;
+      const inr = document.createElement("div");
+      inr.className = "price";
+      inr.textContent = item.inr;
+      const usd = document.createElement("div");
+      usd.className = "usd";
+      usd.textContent = "USA: Request a USD quote";
+      const note = document.createElement("p");
+      note.className = "price-note";
+      note.textContent = item.note;
+      card.append(icon, title, inr, usd, note);
+      priceGrid.appendChild(card);
+    });
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+    document.getElementById("emailLink").href = "mailto:" + BUSINESS_EMAIL;
+    document.getElementById("emailText").textContent = BUSINESS_EMAIL;
+    document.getElementById("whatsappLink").href = "https://wa.me/" + WHATSAPP_NUMBER;
+
+    const menuBtn = document.getElementById("menuBtn");
+    const navLinks = document.getElementById("navLinks");
+    menuBtn.addEventListener("click", () => navLinks.classList.toggle("open"));
+    navLinks.querySelectorAll("a").forEach(link => link.addEventListener("click", () => navLinks.classList.remove("open")));
+
+    document.getElementById("contactForm").addEventListener("submit", event => {
+      event.preventDefault();
+      const name = document.getElementById("name").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const country = document.getElementById("country").value;
+      const service = serviceSelect.value;
+      const message = document.getElementById("message").value.trim();
+      const subject = encodeURIComponent("New UB Studios enquiry — " + service);
+      const body = encodeURIComponent("Name: " + name + "\nEmail: " + email + "\nCountry: " + country + "\nService: " + service + "\n\nProject details:\n" + message);
+      window.location.href = "mailto:" + BUSINESS_EMAIL + "?subject=" + subject + "&body=" + body;
+    });
+  </script>
+</body>
+</html>
